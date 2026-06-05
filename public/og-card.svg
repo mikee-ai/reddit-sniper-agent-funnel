@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f17"/>
+      <stop offset="1" stop-color="#151c2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(80,80)">
+    <rect x="-12" y="-12" width="120" height="120" rx="24" fill="#151c2c" stroke="#1f2a40"/>
+    <circle cx="48" cy="48" r="40" fill="none" stroke="#ff5722" stroke-width="6"/>
+    <line x1="48" y1="-6"  x2="48" y2="22" stroke="#ff5722" stroke-width="6" stroke-linecap="round"/>
+    <line x1="48" y1="74"  x2="48" y2="102" stroke="#ff5722" stroke-width="6" stroke-linecap="round"/>
+    <line x1="-6"  y1="48" x2="22" y2="48" stroke="#ff5722" stroke-width="6" stroke-linecap="round"/>
+    <line x1="74"  y1="48" x2="102" y2="48" stroke="#ff5722" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="48" cy="48" r="10" fill="#ff5722"/>
+  </g>
+  <text x="80" y="260" font-family="Inter, system-ui, sans-serif" font-size="44"
+        font-weight="700" fill="#98a3b8" letter-spacing="2">REDDITSNIPER.MIKEE.AI</text>
+  <text x="80" y="360" font-family="Inter, system-ui, sans-serif" font-size="76"
+        font-weight="800" fill="#e6ebf5">Steal the audience's</text>
+  <text x="80" y="440" font-family="Inter, system-ui, sans-serif" font-size="76"
+        font-weight="800" fill="#e6ebf5">own words.
+    <tspan fill="#ff5722"> Rank with them.</tspan>
+  </text>
+  <text x="80" y="530" font-family="Inter, system-ui, sans-serif" font-size="32"
+        font-weight="500" fill="#98a3b8">Free agent. Free course. Free forever.</text>
+</svg>

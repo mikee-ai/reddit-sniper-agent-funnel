@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>hero-bg · signal field · seed re-roller</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+<style>
+  body { background: #0a0d14; margin: 0; color: #a6b0c4;
+         font: 14px/1.5 "JetBrains Mono", ui-monospace, monospace; }
+  main { display: flex; gap: 20px; padding: 16px; }
+  canvas { border-radius: 8px; max-width: 100%; height: auto; }
+  aside { width: 220px; display: flex; flex-direction: column; gap: 12px; }
+  button { background: #ff5722; color: white; border: 0; padding: 8px 12px;
+           border-radius: 6px; font: inherit; font-weight: 700; cursor: pointer; }
+  button.ghost { background: transparent; color: #a6b0c4; border: 1px solid #293449; }
+  label { font-size: 12px; color: #6a7491; display: block; }
+  label b { color: #edf1f7; }
+  input[type=number] { background: #11151f; color: #edf1f7; border: 1px solid #293449;
+                       border-radius: 6px; padding: 6px 8px; font: inherit; width: 100%; }
+</style>
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script></head>
+<body>
+<main>
+  <div><canvas id="c"></canvas></div>
+  <aside>
+    <label>seed <b id="seed_v">11</b></label>
+    <input type="number" id="seed" value="11" />
+    <button id="re">re-roll</button>
+    <button id="prev" class="ghost">← prev</button>
+    <button id="next" class="ghost">next →</button>
+    <button id="dl" class="ghost">download .png</button>
+    <p style="margin-top:auto;font-size:11px;color:#6a7491">
+      Signal Field — same algorithm as the static export in
+      <code>build/build_hero_bg.py</code>. Edit the constants below in code to retune.
+    </p>
+  </aside>
+</main>
+<script>
+// ============ Signal Field — p5.js port of build_hero_bg.py ============
+const W = 1920, H = 1080;
+const BG     = "#0a0d14";
+const GHOST  = [140, 155, 180, 22];
+const ACCENT = [255, 87, 34];
+const TEAL   = [94, 234, 212];
+const BASE   = [140, 155, 180, 18];
+
+let params = {
+  seed: 11,
+  N: 700,
+  litP: 0.018,
+  tealRatio: 0.30,
+  rMin: 0.5, rMax: 1.2,
+  litMin: 1.6, litMax: 2.8,
+  kNeighbors: 1, maxFil: 160, filP: 0.55,
+  baselineY: H * 0.64, baselineAmp: 14, baselineFreq: 0.003,
+};
+
+function densityAt(x) {
+  const u = x / W;
+  let d;
+  if (u < 0.5) d = Math.max(0, Math.cos(Math.PI * (u - 0.13) * 3.4)) ** 2;
+  else         d = Math.max(0, Math.cos(Math.PI * (u - 0.87) * 3.4)) ** 2;
+  return Math.max(0.005, d);
+}
+
+let particles = [];
+function build() {
+  randomSeed(params.seed);
+  noiseSeed(params.seed);
+  particles = [];
+  let attempts = 0;
+  while (particles.length < params.N && attempts < params.N * 30) {
+    const x = random(0, W), y = random(0, H);
+    if (random() > densityAt(x)) { attempts++; continue; }
+    const lit = random() < params.litP;
+    let color = "ghost";
+    if (lit) color = (random() < params.tealRatio) ? "teal" : "orange";
+    particles.push({x, y, lit, color, r: random(params.rMin, params.rMax),
+                    lr: random(params.litMin, params.litMax)});
+    attempts++;
+  }
+}
+
+function setup() {
+  const canvas = createCanvas(W, H);
+  canvas.parent(document.getElementById("c").parentElement);
+  document.getElementById("c").remove();
+  build();
+  noLoop();
+}
+
+function draw() {
+  background(BG);
+
+  // baseline
+  noFill(); stroke(BASE[0], BASE[1], BASE[2], BASE[3]); strokeWeight(1);
+  beginShape();
+  for (let x = 0; x < W; x += 4) {
+    const y = params.baselineY + Math.sin(x * params.baselineFreq) * params.baselineAmp;
+    vertex(x, y);
+  }
+  endShape();
+
+  // ghost particles
+  noStroke();
+  fill(GHOST[0], GHOST[1], GHOST[2], GHOST[3]);
+  for (const p of particles) {
+    if (!p.lit) ellipse(p.x, p.y, p.r * 2);
+  }
+
+  // filaments
+  for (const p of particles.filter(q => q.lit)) {
+    const others = particles.filter(q => q !== p && q.lit);
+    others.sort((a, b) => dist(a.x, a.y, p.x, p.y) - dist(b.x, b.y, p.x, p.y));
+    for (let i = 0; i < params.kNeighbors && i < others.length; i++) {
+      const q = others[i];
+      if (dist(p.x, p.y, q.x, q.y) > params.maxFil) continue;
+      if (random() > params.filP) continue;
+      const c = (p.color === "teal" && q.color === "teal") ? TEAL : ACCENT;
+      stroke(c[0], c[1], c[2], 38); strokeWeight(1);
+      line(p.x, p.y, q.x, q.y);
+    }
+  }
+
+  // lit dots
+  noStroke();
+  for (const p of particles) {
+    if (!p.lit) continue;
+    const c = (p.color === "teal") ? TEAL : ACCENT;
+    for (const [hr, ha] of [[p.lr * 5, 14], [p.lr * 3, 28], [p.lr * 2, 50]]) {
+      fill(c[0], c[1], c[2], ha);
+      ellipse(p.x, p.y, hr * 2);
+    }
+    fill(c[0], c[1], c[2], 240);
+    ellipse(p.x, p.y, p.lr * 2);
+  }
+}
+
+function reroll() {
+  document.getElementById("seed_v").textContent = params.seed;
+  document.getElementById("seed").value = params.seed;
+  build();
+  redraw();
+}
+document.getElementById("re").onclick   = () => { params.seed = Number(document.getElementById("seed").value); reroll(); };
+document.getElementById("prev").onclick = () => { params.seed--; reroll(); };
+document.getElementById("next").onclick = () => { params.seed++; reroll(); };
+document.getElementById("dl").onclick   = () => { saveCanvas(`hero-bg-seed-${params.seed}`, "png"); };
+</script>
+</body>
+</html>

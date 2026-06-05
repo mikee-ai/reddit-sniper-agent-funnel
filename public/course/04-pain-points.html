@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M04 · Mining pain points from real user language — reddit sniper</title>
+<meta name="description" content="Four buckets — pains, sentiment, language, competitors. The pain-point report is the smallest unit of value in this workflow and the input every downstream prompt secretly depends on." />
+<meta property="og:title" content="M04 · Mining pain points from real user language — reddit sniper" />
+<meta property="og:description" content="Four buckets — pains, sentiment, language, competitors. The pain-point report is the smallest unit of value in this workflow and the input every downstream prompt secretly depends on." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redditsniper.mikee.ai/course/04-pain-points.html" />
+<meta property="og:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<link rel="canonical" href="https://redditsniper.mikee.ai/course/04-pain-points.html" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/css/style.v4.css" />
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script></head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">reddit<b>sniper</b></a>
+    <div class="nav-links">
+      <a href="../course/index.html">Course</a>
+      <a href="../index.html#downloads">Downloads</a>
+      <a class="cta" href="../dl/reddit-sniper-ai.zip">Get the Agent</a>
+    </div>
+  </div>
+</nav>
+
+<article class="container article">
+  <div class="crumb"><a href="../course/index.html">← course</a> &nbsp;·&nbsp; module 04</div>
+  <h1>Mining pain points from real user language</h1>
+  <p class="summary">Four buckets — pains, sentiment, language, competitors. The pain-point report is the smallest unit of value in this workflow and the input every downstream prompt secretly depends on.</p>
+  <h2 id="the-four-bucket-frame">The four-bucket frame</h2>
+<p>Every useful piece of audience research can be expressed in four buckets:</p>
+<ol>
+<li><strong>Pain points</strong> — the friction users hit and complain about.</li>
+<li><strong>Sentiment</strong> — the dominant emotional tone they bring to the topic.</li>
+<li><strong>Language &amp; intent</strong> — the verbal shape of how they talk about it.</li>
+<li><strong>Competitor signals</strong> — what they say about specific businesses (anonymized).</li>
+</ol>
+<p>This frame isn't novel. Researchers, copywriters, and category designers have used variants of it for decades. What's new is that you can now generate it from real-time, real-audience data in 30 seconds, for any local keyword, for free.</p>
+<h2 id="bucket-1-pain-points">Bucket 1 — pain points</h2>
+<p>The thing to extract is <em>the specific, name-able friction</em>. Not "people don't like high prices" — that's a noun phrase, not a pain point. The pain point is "I got quoted $2,400 with no explanation of what's included, and the next place quoted $700, so I have no idea what's reasonable."</p>
+<p>Good pain points have three properties:</p>
+<ul>
+<li>They include a <em>concrete fact</em>. A number, a duration, a behavior, a refusal.</li>
+<li>They're written in <em>audience voice</em>. "Refuses to give a price over the phone." Not "lacks pricing transparency."</li>
+<li>They appear <em>more than once</em> across threads. One person ranting is a person. Three is a market.</li>
+</ul>
+<p>Order them by frequency (high / medium / low) so downstream prompts know which ones to lead with.</p>
+<h2 id="bucket-2-sentiment">Bucket 2 — sentiment</h2>
+<p>The dominant emotion. Most local-service categories cluster into one of:</p>
+<ul>
+<li><strong>Skeptical</strong> ("yeah, every guy says that, then they double the quote")</li>
+<li><strong>Burned</strong> ("we did this once, lost a thousand bucks, never again")</li>
+<li><strong>Hopeful but cautious</strong> ("looking for a recommendation, will pay more for someone who actually listens")</li>
+<li><strong>Confused</strong> ("I don't even know what I'm supposed to be asking for")</li>
+<li><strong>Aggressively shopping</strong> ("I have $X, who can do this for that, GO")</li>
+</ul>
+<p>The sentiment dictates <em>tone</em>, not content. Same pain points, very different ad copy depending on whether you're writing to people who are burned (reassurance) versus confused (clarity) versus aggressively shopping (numbers).</p>
+<h2 id="bucket-3-language-intent">Bucket 3 — language &amp; intent</h2>
+<p>What shape do the posts take?</p>
+<ul>
+<li><strong>Asking</strong> — "anyone use X? worth it?"</li>
+<li><strong>Ranting</strong> — "I cannot believe what just happened to me"</li>
+<li><strong>Story-telling</strong> — "long story but here's what happened with my [thing]…"</li>
+<li><strong>Advising</strong> — "do this. don't do this. trust me."</li>
+<li><strong>Comparing</strong> — "considering A or B, anyone tried both?"</li>
+</ul>
+<p>A subreddit where 80% of threads are <em>asking</em> tells you the buying decision is still upstream — people are gathering options. A subreddit where 80% are <em>ranting</em> tells you people have already tried things, gotten burned, and are now in defensive mode. Different funnels, different copy.</p>
+<p>Also note vocabulary patterns. Are people saying "evaluation," "consult," or "estimate"? Is it "trainer" or "behaviorist"? "Cleaning" or "prophylaxis"? Those word-choices are your H2 vocabulary on the money page. Use exactly the words your audience uses.</p>
+<h2 id="bucket-4-competitor-signals">Bucket 4 — competitor signals</h2>
+<p>Always anonymize. Brand A, Brand B, Brand C. There are two reasons:</p>
+<ol>
+<li><strong>Legal hygiene.</strong> Publishing pages or ads that mention competitors by name is a fast way to get a polite letter from someone's lawyer.</li>
+<li><strong>Reusability.</strong> The same prompt template runs in every city — anonymized brand variables port; named ones don't.</li>
+</ol>
+<p>For each anonymized brand, extract three things:
+- The headline sentiment (one phrase).
+- 2–3 verbatim quotes.
+- The specific dimension of the complaint (price? bedside manner? results? communication?).</p>
+<p>That third dimension is what you use to <em>position against them</em>. If Brand A is universally trashed for upselling, your page leads with "no upsells." If Brand B has good results but rude staff, your page leads with the same results plus a warm tone.</p>
+<h2 id="the-prompt-itself">The prompt itself</h2>
+<p>The agent runs this prompt with the research blob from the collection step:</p>
+<pre><code class="language-text">Using the research above, write a tight pain-point report for {SERVICE} in {LOCATION}. Pull straight from what people actually said in the threads — do not invent. Produce four sections, each with up to five bullets…
+</code></pre>
+<p>The full prompt is in <a href="https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip"><code>prompts/module3_pain_points.txt</code></a> of the agent zip. You can also run it by hand — copy the threads into ChatGPT or Claude, paste the prompt, fill in the variables. The Prompt Pack PDF has it ready to copy.</p>
+<h2 id="what-you-do-with-the-output">What you do with the output</h2>
+<p>The pain-point report has two lives:</p>
+<ol>
+<li>
+<p><strong>Internal artifact.</strong> Every downstream prompt — ads, SEO content, lead magnet — uses the research JSON as context. The pain-point report is the human-readable version of that.</p>
+</li>
+<li>
+<p><strong>Deliverable in its own right.</strong> If you're an agency, this is the document you hand to a client at the start of an engagement. It's the most credible thing you can produce in the first hour of a project. Past clients I've worked with have said this single artifact justified the whole retainer — because it told them things about their own customers they didn't know.</p>
+</li>
+</ol>
+<h2 id="quality-check">Quality check</h2>
+<p>A good pain-point report:
+- has 4–5 bullets in each section, not 2 (means the keyword pulled enough volume)
+- uses quoted fragments inside the bullets ("called five places and none of them would give a price")
+- never mentions a real brand name
+- could be handed to a smart 8th-grader who has never seen the threads, and they'd understand the market</p>
+<p>A bad pain-point report uses corporate language ("clients often desire greater transparency"), avoids specifics, and could be about any local service. If you get that, your keyword was too generic. Reframe and re-run.</p>
+  <nav class="lesson-nav">
+    <a class="prev" href="03-collect.html"><span class="label">← previous</span>M03 · Collecting Reddit threads — the manual way and the agent way</a>
+    <a class="next" href="05-seo-suite.html"><span class="label">next →</span>M05 · Building the SEO content suite</a>
+  </nav>
+</article>
+
+<footer>
+  <div class="container">
+    <p>Free forever. Built and given away by <a href="https://mikee.ai">mikee.ai</a>.<br/>
+    Method inspired by the broader local-SEO + audience-research community. All code, prompts, and lessons here are original.</p>
+  </div>
+</footer>
+</body>
+</html>

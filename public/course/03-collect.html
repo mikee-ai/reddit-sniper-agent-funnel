@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M03 · Collecting Reddit threads — the manual way and the agent way — reddit sniper</title>
+<meta name="description" content="How to read Reddit threads for gold, what "gold" actually looks like, and how the agent automates this step without looking like a bot." />
+<meta property="og:title" content="M03 · Collecting Reddit threads — the manual way and the agent way — reddit sniper" />
+<meta property="og:description" content="How to read Reddit threads for gold, what "gold" actually looks like, and how the agent automates this step without looking like a bot." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redditsniper.mikee.ai/course/03-collect.html" />
+<meta property="og:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<link rel="canonical" href="https://redditsniper.mikee.ai/course/03-collect.html" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/css/style.v4.css" />
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script></head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">reddit<b>sniper</b></a>
+    <div class="nav-links">
+      <a href="../course/index.html">Course</a>
+      <a href="../index.html#downloads">Downloads</a>
+      <a class="cta" href="../dl/reddit-sniper-ai.zip">Get the Agent</a>
+    </div>
+  </div>
+</nav>
+
+<article class="container article">
+  <div class="crumb"><a href="../course/index.html">← course</a> &nbsp;·&nbsp; module 03</div>
+  <h1>Collecting Reddit threads — the manual way and the agent way</h1>
+  <p class="summary">How to read Reddit threads for gold, what "gold" actually looks like, and how the agent automates this step without looking like a bot.</p>
+  <h2 id="the-manual-version-do-this-once">The manual version (do this once)</h2>
+<p>Before you ever run the agent, sit down with one of your keywords and do this by hand for 20 minutes. The mental model you build is the difference between a workflow you understand and a magic box you don't trust.</p>
+<ol>
+<li>Go to <code>reddit.com/search</code>. Paste your keyword exactly as you'd want a friend to ask the question.</li>
+<li>Switch the sort to "Relevance" and the time range to "Past year" (sometimes "All time" for evergreen topics).</li>
+<li>Open the first 8–12 threads in new tabs.</li>
+<li>
+<p>For each one, ask three questions while reading:
+   - <strong>What is the original poster actually trying to figure out?</strong> Strip the ramble — what's the underlying decision?
+   - <strong>What words and phrases do they use repeatedly?</strong> Note them down. Verbatim.
+   - <strong>In the top comments, what objection, fear, or relief shows up most?</strong></p>
+</li>
+<li>
+<p>Anonymize anything that looks like a business name as Brand A / Brand B / Brand C.</p>
+</li>
+<li>Look for <em>price quotes</em>, <em>time quotes</em> ("it took 3 months"), and <em>outcome quotes</em> ("it didn't work because…"). These are gold.</li>
+<li>Note any thread that ends with the OP saying "thank you, I'm going to try ___" — that's a buying-intent signal you can model.</li>
+</ol>
+<p>After 20 minutes you'll have a notes page with 30–60 fragments of audience voice. That notes page is exactly what the agent produces as <code>02_research.json</code> — except the agent does it in 30 seconds.</p>
+<h2 id="what-gold-looks-like">What "gold" looks like</h2>
+<p>These are the kinds of lines you're hunting:</p>
+<blockquote>
+<p>"I called five places and none of them would give me a price over the phone. Hard pass."</p>
+<p>"We did 8 weeks of group classes and our dog is worse, not better."</p>
+<p>"He didn't even examine my back, he just sold me a 36-visit package."</p>
+<p>"I almost gave up until I found someone who actually does in-home sessions."</p>
+<p>"Is it normal for them to charge $X just for an evaluation?"</p>
+</blockquote>
+<p>Each one of these is doing several jobs at once. It's:
+- a specific, name-able pain point you can put in the H2 of a service page,
+- a question another buyer is already typing into search,
+- a frame your competitors are failing on,
+- the literal copy of a Facebook ad hook.</p>
+<p>The whole rest of the workflow is wringing this kind of line for everything it's worth.</p>
+<h2 id="what-the-agent-does-automatically">What the agent does automatically</h2>
+<p>Open the agent's source if you want to follow along: <a href="https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip"><code>reddit_browser.py</code></a>.</p>
+<pre><code class="language-python">async with RedditSniper(limit=12) as s:
+    threads = await s.collect(&quot;best dog trainer for anxious dogs in Austin Texas&quot;)
+</code></pre>
+<p>What happens under the hood:</p>
+<ol>
+<li><strong>Launches a persistent Chromium profile.</strong> Not headless by default. State is stored in <code>.playwright_state/</code>, so if you sign into Reddit once, you stay signed in for future runs.</li>
+<li><strong>Goes to Reddit search</strong> sorted by relevance + past year.</li>
+<li><strong>Scrolls in irregular bursts</strong> — see <a href="https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip"><code>humanize.py</code></a>. Random scroll distance, occasional small back-scrolls (humans skim, then look back), random pauses every few scrolls (humans read).</li>
+<li><strong>Collects the first N thread URLs</strong> (default 12).</li>
+<li><strong>For each thread</strong>, opens it in a new tab, moves the mouse in a curve to a plausible reading position, scrolls down through the comments, clicks "View more replies" buttons two or three times to expand collapsed chains.</li>
+<li><strong>Grabs</strong> the post title, body, score, subreddit, and the top ~40 comments. Truncates pathological comments at 1,200 chars.</li>
+<li><strong>Writes the raw bundle</strong> to <code>01_reddit_threads.json</code> and closes.</li>
+</ol>
+<p>The behavior model isn't perfect bot-evasion. It's just enough irregularity to look like a researcher rather than a script. Run it like one — a dozen threads per keyword, then stop. Don't loop it across 50 keywords back-to-back.</p>
+<h2 id="when-you-need-to-log-in">When you need to log in</h2>
+<p>For some subreddits and some thread depths, Reddit will show you a "log in to view more" gate. The agent doesn't try to bypass this. The intended workflow:</p>
+<ol>
+<li>First time you run the agent, set <code>SNIPER_HEADLESS=false</code> in <code>.env</code>. The Chromium window will pop up.</li>
+<li>Manually sign into Reddit <em>once</em>. Close the window when done — the session is saved to <code>.playwright_state/</code>.</li>
+<li>From then on, run with <code>SNIPER_HEADLESS=true</code> if you want it silent. The same session persists.</li>
+</ol>
+<p>Same trick for handling cookie banners or age gates: do it once by hand, then forget it.</p>
+<h2 id="how-many-threads-do-you-actually-need">How many threads do you actually need?</h2>
+<p>Rule of thumb:</p>
+<table>
+<thead>
+<tr>
+<th>What you're building</th>
+<th>Threads to pull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pain-point report</td>
+<td>8–10</td>
+</tr>
+<tr>
+<td>Full SEO content suite</td>
+<td>10–15</td>
+</tr>
+<tr>
+<td>Facebook ad copy</td>
+<td>12–18</td>
+</tr>
+<tr>
+<td>Lead-magnet PDF</td>
+<td>15–20</td>
+</tr>
+</tbody>
+</table>
+<p>More is not strictly better. Past ~20 threads you start picking up noise — older threads, off-topic discussions, repetitive points. The agent defaults to 12 because it's the sweet spot for the SEO + ads use case.</p>
+<p>If you want a deeper pull for a lead magnet, run <code>sniper collect -k "..." --limit 18 -o lm-threads.json</code>, then feed that file back into the main run with <code>--threads-json lm-threads.json</code>. You separate the slow scrape from the fast LLM phase.</p>
+<h2 id="what-to-verify-before-you-run-the-prompt-chain">What to verify before you run the prompt chain</h2>
+<p>Open <code>01_reddit_threads.json</code> after a collection and skim it:</p>
+<ul>
+<li>Are most of the threads about your topic, or did the agent grab tangents?</li>
+<li>Are the top comments substantive (real people typing paragraphs), or one-line jokes?</li>
+<li>Did anything pull through that looks like advertising or self-promotion? (If half the threads are spammy, your keyword is wrong — back to lesson 2.)</li>
+</ul>
+<p>If the bundle looks clean, run the rest of the pipeline. If it looks weak, kill it and reframe the keyword. Garbage in / garbage out, but garbage in is free to throw away — wasted Claude tokens are not.</p>
+  <nav class="lesson-nav">
+    <a class="prev" href="02-keywords.html"><span class="label">← previous</span>M02 · The hyper-local keyword formula</a>
+    <a class="next" href="04-pain-points.html"><span class="label">next →</span>M04 · Mining pain points from real user language</a>
+  </nav>
+</article>
+
+<footer>
+  <div class="container">
+    <p>Free forever. Built and given away by <a href="https://mikee.ai">mikee.ai</a>.<br/>
+    Method inspired by the broader local-SEO + audience-research community. All code, prompts, and lessons here are original.</p>
+  </div>
+</footer>
+</body>
+</html>

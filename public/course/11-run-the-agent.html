@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M11 · Running the free agent end-to-end — reddit sniper</title>
+<meta name="description" content="Install, configure, first run. Where the outputs land, how to read them, common errors, and how to tune behavior without editing code." />
+<meta property="og:title" content="M11 · Running the free agent end-to-end — reddit sniper" />
+<meta property="og:description" content="Install, configure, first run. Where the outputs land, how to read them, common errors, and how to tune behavior without editing code." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redditsniper.mikee.ai/course/11-run-the-agent.html" />
+<meta property="og:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<link rel="canonical" href="https://redditsniper.mikee.ai/course/11-run-the-agent.html" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/css/style.v4.css" />
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script></head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">reddit<b>sniper</b></a>
+    <div class="nav-links">
+      <a href="../course/index.html">Course</a>
+      <a href="../index.html#downloads">Downloads</a>
+      <a class="cta" href="../dl/reddit-sniper-ai.zip">Get the Agent</a>
+    </div>
+  </div>
+</nav>
+
+<article class="container article">
+  <div class="crumb"><a href="../course/index.html">← course</a> &nbsp;·&nbsp; module 11</div>
+  <h1>Running the free agent end-to-end</h1>
+  <p class="summary">Install, configure, first run. Where the outputs land, how to read them, common errors, and how to tune behavior without editing code.</p>
+  <h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>A Linux, macOS, or WSL machine. (Native Windows works too; the commands below assume bash.)</li>
+<li>Python 3.11 or newer.</li>
+<li>An Anthropic API key. Get one at console.anthropic.com — typical cost per full run is $0.50 to $2.00 of tokens.</li>
+<li>About 10 minutes for setup.</li>
+</ul>
+<p>You do not need: an OpenAI account, a Reddit API key, a server, Docker, or any external accounts other than Anthropic.</p>
+<h2 id="install">Install</h2>
+<pre><code class="language-bash"># 1. Download and unzip
+curl -O https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip
+unzip reddit-sniper-ai.zip
+cd reddit-sniper-ai
+
+# 2. Run the setup script — creates venv, installs deps, installs Chromium
+./setup.sh
+
+# 3. Activate the venv (every new terminal)
+source .venv/bin/activate
+
+# 4. Add your Anthropic key to .env
+#    (the setup script copies .env.example → .env automatically)
+nano .env
+</code></pre>
+<p><code>.env</code> looks like:</p>
+<pre><code class="language-bash">ANTHROPIC_API_KEY=sk-ant-...your-key-here...
+ANTHROPIC_MODEL=claude-opus-4-7
+SNIPER_HEADLESS=false
+SNIPER_BROWSER_CHANNEL=chrome
+SNIPER_REDDIT_THREAD_LIMIT=12
+SNIPER_OUTPUT_DIR=./outputs
+</code></pre>
+<p>Smoke test:</p>
+<pre><code class="language-bash">sniper config
+</code></pre>
+<p>You should see your model, that the key is present, and the output directory. If <code>has_key</code> is <code>False</code>, the agent isn't reading <code>.env</code> — make sure you ran the command from the project root.</p>
+<h2 id="first-run">First run</h2>
+<p>Start with <code>SNIPER_HEADLESS=false</code> so you can watch the browser. Pick a keyword you're personally curious about and a fake-but-coherent business profile:</p>
+<pre><code class="language-bash">sniper run \
+  -k &quot;best dog trainer for anxious dogs in Austin Texas&quot; \
+  -c &quot;Austin Calm Canines&quot; \
+  -s &quot;dog trainer&quot; \
+  -l &quot;Austin, TX&quot; \
+  -u &quot;https://example.com/austin-anxious-dog-training&quot;
+</code></pre>
+<p>What you'll see:
+1. A Chromium window opens.
+2. It searches Reddit, scrolls a bit, then starts opening threads in new tabs.
+3. The console prints progress as each thread is harvested.
+4. Once collection is done, the browser closes and the LLM phase starts — you'll see lines like <code>[sniper] M3 pain points…</code>.
+5. About 4–8 minutes after kickoff, the final line: <code>[sniper] done → outputs/&lt;timestamp&gt;__&lt;keyword&gt;/</code>.</p>
+<h2 id="what-you-get">What you get</h2>
+<p>Inside <code>outputs/&lt;timestamp&gt;__&lt;keyword&gt;/</code>:</p>
+<pre><code>00_context.json              the business profile you passed
+01_reddit_threads.json       raw scraped threads
+02_research.json             normalized audience research (the load-bearing artifact)
+03_pain_points.md            human-readable pain-point report (lesson 4)
+04a_seo_suite.md             FAQ, CTA, comparison, checklist, cluster (lesson 5)
+04b_ai_aligned_content.md    snippet, Q&amp;A, SAPs, voice-match (lesson 6)
+05_google_ads.md             3–5 RSAs + extensions (lesson 7)
+06_facebook_ads.md           short + long FB ads (lesson 8)
+07_youtube_shorts.md         2 Shorts scripts (lesson 9)
+08_lead_magnet.md            full lead-magnet text (lesson 10)
+08_lead_magnet.pdf           rendered PDF
+</code></pre>
+<p>Every markdown file is publishable as-is. The JSON files are for your records and for reusing in subsequent runs.</p>
+<h2 id="reusing-a-scrape-dont-pay-tokens-twice">Reusing a scrape (don't pay tokens twice)</h2>
+<p>If you want to iterate on prompts without re-scraping Reddit each time:</p>
+<pre><code class="language-bash"># 1. Just scrape (no LLM calls)
+sniper collect -k &quot;your keyword&quot; --limit 12 -o threads.json
+
+# 2. Run the LLM phase against the saved file
+sniper run \
+  -k &quot;your keyword&quot; \
+  -c &quot;...&quot; -s &quot;...&quot; -l &quot;...&quot; -u &quot;...&quot; \
+  --threads-json threads.json
+</code></pre>
+<p>This lets you tweak the prompt files in <code>prompts/</code> and re-run for cheap.</p>
+<h2 id="tuning-behavior">Tuning behavior</h2>
+<p>All knobs live in <code>.env</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANTHROPIC_MODEL</code></td>
+<td><code>claude-opus-4-7</code> for best quality, <code>claude-sonnet-4-6</code> for ~3x cheaper and almost as good</td>
+</tr>
+<tr>
+<td><code>SNIPER_HEADLESS</code></td>
+<td><code>true</code> for silent runs after you've signed in once; <code>false</code> for visible browser</td>
+</tr>
+<tr>
+<td><code>SNIPER_BROWSER_CHANNEL</code></td>
+<td><code>chrome</code> uses your system Chrome if installed; <code>chromium</code> uses Playwright's</td>
+</tr>
+<tr>
+<td><code>SNIPER_REDDIT_THREAD_LIMIT</code></td>
+<td>Default 12. Push to 15–20 for lead-magnet-quality depth</td>
+</tr>
+<tr>
+<td><code>SNIPER_OUTPUT_DIR</code></td>
+<td>Where outputs land</td>
+</tr>
+</tbody>
+</table>
+<h2 id="editing-the-prompts">Editing the prompts</h2>
+<p>Every prompt the agent runs lives in <code>prompts/</code>. Plain text files. Edit them in any editor.</p>
+<p>If you want a different output format for, say, the Google Ads variation — open <code>prompts/module5_google_ads.txt</code>, change the structure, save. The next <code>sniper run</code> uses the new version.</p>
+<p>The placeholders the agent fills in:
+- <code>{COMPANY_NAME}</code> — <code>-c</code>
+- <code>{SERVICE_TYPE}</code> — <code>-s</code>
+- <code>{LOCATION}</code> — <code>-l</code>
+- <code>{TARGET_URL}</code> — <code>-u</code>
+- <code>{KEYWORD}</code> — <code>-k</code>
+- <code>{REDDIT_DATA}</code> — substituted into module2 only, the raw thread bundle
+- (the rest of the prompts receive the normalized research JSON as a prepended context blob automatically)</p>
+<h2 id="common-errors-and-fixes">Common errors and fixes</h2>
+<p><strong>"ANTHROPIC_API_KEY not set."</strong>
+The agent isn't seeing your key. Confirm <code>.env</code> is in the project root (not a subfolder), the line is <code>ANTHROPIC_API_KEY=sk-ant-...</code> with no quotes, and you ran <code>sniper</code> from the project root.</p>
+<p><strong>Browser opens but Reddit shows a login wall on every thread.</strong>
+Run once with <code>SNIPER_HEADLESS=false</code>, sign in manually in the Chromium window, close the window. The session is stored in <code>.playwright_state/</code> for future runs.</p>
+<p><strong>Scraper grabs 0 threads.</strong>
+Your keyword is too narrow or has no Reddit presence. Test by pasting it into reddit.com/search yourself — if Reddit's own search shows fewer than 4 results, the agent will too. Broaden the keyword.</p>
+<p><strong>Claude returns malformed JSON during the research step.</strong>
+The agent retries 4 times with exponential backoff. If it still fails, your scrape probably included threads in a non-English language or with no text content. Re-run with a different keyword.</p>
+<p><strong>One specific prompt produces weak output.</strong>
+Open that prompt file, look at it, decide what's wrong, edit it, re-run with <code>--threads-json</code> to avoid re-scraping. This is the supported way to tune output quality.</p>
+<h2 id="what-to-do-after-your-first-successful-run">What to do after your first successful run</h2>
+<p>Pick the asset that maps most directly to revenue for you:</p>
+<ul>
+<li>If you have an active money page already, start with <code>04a_seo_suite.md</code> and <code>04b_ai_aligned_content.md</code>. Get them on the page this week.</li>
+<li>If you have an active ad budget, start with <code>05_google_ads.md</code> and <code>06_facebook_ads.md</code>.</li>
+<li>If you want lead capture, start with the lead magnet PDF and an opt-in page.</li>
+</ul>
+<p>Whichever one you pick, finish it. The mistake people make with this workflow is running it five times across five keywords without publishing any of the outputs. The agent makes assets free; <em>shipping</em> assets is what makes money. Lesson 12 is about that gap.</p>
+  <nav class="lesson-nav">
+    <a class="prev" href="10-lead-magnet.html"><span class="label">← previous</span>M10 · The lead magnet PDF</a>
+    <a class="next" href="12-monetize.html"><span class="label">next →</span>M12 · How to actually make money with this</a>
+  </nav>
+</article>
+
+<footer>
+  <div class="container">
+    <p>Free forever. Built and given away by <a href="https://mikee.ai">mikee.ai</a>.<br/>
+    Method inspired by the broader local-SEO + audience-research community. All code, prompts, and lessons here are original.</p>
+  </div>
+</footer>
+</body>
+</html>

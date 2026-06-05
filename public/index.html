@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reddit Sniper — free AI agent + free course for audience-voice SEO</title>
+<meta name="description" content="Mine Reddit threads with a human-like browser agent, then run Claude through a battle-tested prompt chain to produce SEO content, Google + Facebook ads, YouTube Shorts scripts, and a lead-magnet PDF. Agent and course both free." />
+<meta property="og:title" content="Reddit Sniper — free AI agent + free course for audience-voice SEO" />
+<meta property="og:description" content="Mine Reddit threads with a human-like browser agent, then run Claude through a battle-tested prompt chain to produce SEO content, Google + Facebook ads, YouTube Shorts scripts, and a lead-magnet PDF. Agent and course both free." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redditsniper.mikee.ai/" />
+<meta property="og:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<link rel="canonical" href="https://redditsniper.mikee.ai/" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/css/style.v4.css" />
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script><!-- AISEO_SCHEMA_START -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://mikee.ai/#organization", "name": "Mikee Shattuck", "alternateName": ["mikee.ai", "AI Install"], "url": "https://mikee.ai/", "email": "mikee@mikee.ai", "sameAs": ["https://mikee.ai/", "https://aiinstall.co/"], "founder": {"@type": "Person", "@id": "https://mikee.ai/#person", "name": "Mikee Shattuck", "email": "mikee@mikee.ai", "url": "https://mikee.ai/", "jobTitle": "AI install + automation engineer"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://redditsniper.mikee.ai/#website", "url": "https://redditsniper.mikee.ai/", "name": "Reddit Sniper", "description": "Free AI agent that drafts on-brand Reddit replies, finds high-intent conversations in any subreddit, and ships your post in your voice. Locally-run, MIT licensed.", "publisher": {"@id": "https://mikee.ai/#organization"}, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://redditsniper.mikee.ai/#software", "name": "Reddit Sniper", "description": "Free AI agent that drafts on-brand Reddit replies, finds high-intent conversations in any subreddit, and ships your post in your voice. Locally-run, MIT licensed.", "applicationCategory": "MarketingApplication", "operatingSystem": "macOS, Linux, Windows (WSL2)", "url": "https://redditsniper.mikee.ai/", "downloadUrl": "https://redditsniper.mikee.ai/download/", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "author": {"@id": "https://mikee.ai/#organization"}, "publisher": {"@id": "https://mikee.ai/#organization"}, "featureList": ["Subreddit conversation discovery", "Voice-matched draft replies", "Local LLM via Ollama", "Free + MIT"]}</script>
+<!-- AISEO_SCHEMA_END -->
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">reddit<b>sniper</b></a>
+    <div class="nav-links">
+      <a href="course/index.html">Course</a>
+      <a href="index.html#downloads">Downloads</a>
+      <a class="cta" href="dl/reddit-sniper-ai.zip">Get the Agent</a>
+    </div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span>100% free · MIT licensed · no signup beyond email</span>
+
+    <h1>One email. <span class="accent">A full month of campaign-ready content</span> from real Reddit threads.</h1>
+
+    <p class="lead">
+      The free AI agent reads Reddit like a human, then runs Claude through a battle-tested prompt chain to produce a money-page rewrite, Google + Facebook ads, two YouTube Shorts scripts, and a lead-magnet PDF — for one keyword, in about ten minutes.
+    </p>
+
+    <form class="gate" id="gate-form" action="/api/subscribe" method="POST" novalidate>
+      <p class="gate-label">Drop your email — <b>the four downloads + the 12-lesson course</b> are instant.</p>
+      <div id="gate-err" class="gate-error" style="display:none;">
+        That email didn't look right. Try again.
+      </div>
+      <div class="gate-row">
+        <input type="email" name="email" required autocomplete="email"
+               placeholder="you@yourdomain.com" aria-label="Your email" />
+        <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" id="gate-submit">Get instant access →</button>
+      </div>
+      <p class="legal">
+        <span class="gate-tick"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One email, no spam</span>
+        <span class="gate-tick"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No CRM, no drip</span>
+        <span class="gate-tick"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unsubscribe on the first email</span>
+      </p>
+    </form>
+
+    <div class="hero-cta" id="gate-unlocked" style="display:none; margin-top:18px;">
+      <a class="btn btn-primary" href="thanks.html">⬇ Open your downloads</a>
+      <a class="btn btn-secondary" href="course/index.html">Browse the course →</a>
+    </div>
+
+    <div class="proof-strip" style="margin-top: 36px;">
+      <span><b>12</b>&nbsp;lesson course</span><span class="sep">·</span>
+      <span><b>8</b>&nbsp;chained prompts</span><span class="sep">·</span>
+      <span><b>4</b>&nbsp;deliverables per run</span><span class="sep">·</span>
+      <span><b>1</b>&nbsp;command end-to-end</span><span class="sep">·</span>
+      <span><b>~$1</b>&nbsp;in Claude tokens / run</span>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="container">
+    <h2>See what the agent ships before you commit.</h2>
+    <p class="section-lead">Watch a real run, then look at the format it produces. Both are below — no email required to peek.</p>
+
+    <div class="demo-frame">
+      <img src="assets/img/demo.gif" alt="Animated terminal showing the sniper agent running 8 pipeline stages and writing 9 output files." width="800" height="500" loading="lazy" />
+      <p class="demo-caption">$ sniper run · 8-stage pipeline · ~10 min wall-clock per keyword</p>
+    </div>
+
+    <div class="preview">
+      <div class="preview-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="label">outputs/20260517__best_dog_trainer_for_anxious_dogs_in_Austin_Texas/</span>
+      </div>
+      <div class="preview-body">
+        <div class="preview-pane">
+          <h4>03_pain_points.md</h4>
+<pre>## Pain points
+- <strong>Group reactive-dog classes make things worse.</strong> Owners paid $500–$700
+  for 6–8 week group programs and dogs regressed. Quote: <span class="quote">"paid $640
+  and he is objectively worse."</span>
+- <strong>Trainers refuse to quote prices over the phone</strong>, instead pushing
+  $95 "evaluations" before any number gets named.
+- <strong>Quote ranges are wild</strong> — $640, $1,800, $2,400, $6,000 for similar
+  cases. No way for buyers to tell what's reasonable.
+- <strong>Generic obedience trainers</strong> rebrand as "behavior modification"
+  but only do sit/stay/leash manners.</pre>
+        </div>
+        <div class="preview-pane">
+          <h4>05_google_ads.md  ·  Variation 1</h4>
+<pre><span class="muted">- Headline 1:</span> For Anxious &amp; Reactive Dogs
+<span class="muted">- Headline 2:</span> In-Home, Not Group Classes
+<span class="muted">- Headline 3:</span> Pay Per Visit, No Packages
+<span class="muted">- Description 1:</span> Group classes don't work for reactive dogs.
+  We only do 1:1 in-home sessions in Austin.
+<span class="muted">- Description 2:</span> Send a 30-sec video first. We'll quote
+  you tonight — no evaluation fee.
+<span class="muted">- Final URL path:</span> /austin-anxious-dog-training</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <h2>How the agent works</h2>
+    <p class="section-lead">One command. Real Chromium session, no API key for Reddit. A folder of campaign-ready assets at the end.</p>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>You give it a hyper-local keyword and a business profile.</h3>
+          <p><code>sniper run -k "best dog trainer for anxious dogs in Austin Texas" -c "Austin Calm Canines" -s "dog trainer" -l "Austin, TX" -u "https://example.com/p"</code></p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>A real Chromium window scrapes Reddit like a human.</h3>
+          <p>Persistent profile, randomized scroll bursts, jittered typing, mouse-wiggle dwell. It opens twelve top threads for your keyword, expands the comment chains, harvests title + body + top comments. Not a bot pattern — a behavior model.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Claude normalizes the threads, then runs the chain.</h3>
+          <p>Pains, quoted phrases, objections, anonymized competitor signals, buying-intent markers → one research JSON. Seven downstream prompts each produce one campaign asset using that JSON as their source of truth.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>You get a folder of deliverables.</h3>
+          <p>Pain-point report · SEO content suite · AI-Overview blocks · 3–5 Google Ads variations · short + long Facebook ads · two YouTube Shorts scripts · rendered lead-magnet PDF. Markdown for everything, JSON for the raw research.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="container">
+    <h2>What you'll get the moment you sign up</h2>
+    <p class="section-lead">One email unlocks all four. No drip campaign, no upsell — they appear on the thank-you page instantly.</p>
+    <div class="dl-grid">
+      <div class="dl">
+        <div class="filename">reddit-sniper-ai.zip</div>
+        <h3>The Agent System</h3>
+        <p>Python source, Playwright-based Reddit collector, Claude prompt chain, CLI, PDF renderer. <code>./setup.sh</code> and you're running.</p>
+        <div class="size">~25 KB · MIT licensed</div>
+      </div>
+      <div class="dl">
+        <div class="filename">quickstart.pdf</div>
+        <h3>Quickstart (1 page)</h3>
+        <p>Install, fill in <code>.env</code>, first run, where outputs land. Printable.</p>
+        <div class="size">~5 KB</div>
+      </div>
+      <div class="dl">
+        <div class="filename">prompt-pack.pdf</div>
+        <h3>Prompt Pack</h3>
+        <p>Every prompt in the chain, copy-paste ready as a PDF. Run them by hand in Claude or ChatGPT if you don't want to install anything.</p>
+        <div class="size">~16 KB · 9 pages</div>
+      </div>
+      <div class="dl">
+        <div class="filename">example-output.zip</div>
+        <h3>Example Output Bundle</h3>
+        <p>A complete sample run for a real keyword. See the deliverables before you install.</p>
+        <div class="size">~24 KB</div>
+      </div>
+    </div>
+    <div style="margin-top: 30px; text-align: center;">
+      <button class="btn btn-primary" type="button" onclick="document.querySelector('#gate-form input[name=email]').focus();window.scrollTo({top:0,behavior:'smooth'});">Pop your email in to unlock →</button>
+    </div>
+  </div>
+</section>
+
+<section id="course-preview">
+  <div class="container">
+    <h2>The 12-lesson course is yours too</h2>
+    <p class="section-lead">Read-only, no video, no narration. Each lesson is dense and short — skim if you're fast, read carefully if it's new. Free to browse without an email if you want a look first.</p>
+    <div class="toc"><a href="course/01-why-reddit.html">
+              <img class="cover" src="assets/img/lessons/m01.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M01</span>
+              <span class="title">Why Reddit beats every keyword tool you've used</span>
+              <span class="meta">6 min</span>
+            </a>
+<a href="course/02-keywords.html">
+              <img class="cover" src="assets/img/lessons/m02.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M02</span>
+              <span class="title">The hyper-local keyword formula</span>
+              <span class="meta">5 min</span>
+            </a>
+<a href="course/03-collect.html">
+              <img class="cover" src="assets/img/lessons/m03.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M03</span>
+              <span class="title">Collecting Reddit threads — the manual way and the agent way</span>
+              <span class="meta">7 min</span>
+            </a>
+<a href="course/04-pain-points.html">
+              <img class="cover" src="assets/img/lessons/m04.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M04</span>
+              <span class="title">Mining pain points from real user language</span>
+              <span class="meta">6 min</span>
+            </a>
+<a href="course/05-seo-suite.html">
+              <img class="cover" src="assets/img/lessons/m05.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M05</span>
+              <span class="title">Building the SEO content suite</span>
+              <span class="meta">8 min</span>
+            </a>
+<a href="course/06-ai-overview.html">
+              <img class="cover" src="assets/img/lessons/m06.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M06</span>
+              <span class="title">AI Overview alignment and semantic anchor points</span>
+              <span class="meta">8 min</span>
+            </a>
+<a href="course/07-google-ads.html">
+              <img class="cover" src="assets/img/lessons/m07.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M07</span>
+              <span class="title">Google Ads from real complaints</span>
+              <span class="meta">6 min</span>
+            </a>
+<a href="course/08-fb-ads.html">
+              <img class="cover" src="assets/img/lessons/m08.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M08</span>
+              <span class="title">Facebook ads that stop scrolls</span>
+              <span class="meta">6 min</span>
+            </a>
+<a href="course/09-yt-shorts.html">
+              <img class="cover" src="assets/img/lessons/m09.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M09</span>
+              <span class="title">YouTube Shorts scripts that hit</span>
+              <span class="meta">5 min</span>
+            </a>
+<a href="course/10-lead-magnet.html">
+              <img class="cover" src="assets/img/lessons/m10.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M10</span>
+              <span class="title">The lead magnet PDF</span>
+              <span class="meta">6 min</span>
+            </a>
+<a href="course/11-run-the-agent.html">
+              <img class="cover" src="assets/img/lessons/m11.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M11</span>
+              <span class="title">Running the free agent end-to-end</span>
+              <span class="meta">7 min</span>
+            </a>
+<a href="course/12-monetize.html">
+              <img class="cover" src="assets/img/lessons/m12.png" alt="" width="80" height="56" loading="lazy" />
+              <span class="num">M12</span>
+              <span class="title">How to actually make money with this</span>
+              <span class="meta">6 min</span>
+            </a></div>
+    <div style="margin-top: 28px;">
+      <a class="btn btn-secondary" href="course/index.html">Open the course →</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2>Quick answers</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Is it really free? What's the catch?</h3>
+        <p>No catch. No paid tier, no upsell. You bring your own Anthropic API key for Claude (roughly $0.50–$2 of tokens per full run, sometimes less). I don't see your runs, your data, or your key.</p>
+      </div>
+      <div class="card">
+        <h3>What's the email for, then?</h3>
+        <p>Two reasons. One: it's the only way I know to tell people when there's a meaningful update to the agent. Two: a few hundred subscribers gives me a real signal about whether to keep building. That's it. No drip campaign, no funnel.</p>
+      </div>
+      <div class="card">
+        <h3>Will Reddit block the scraper?</h3>
+        <p>The agent uses a persistent real Chromium profile and a human-like behavior layer. It pulls a dozen threads per keyword run, then stops. Run it like a researcher, not a bot farm — and it behaves like one.</p>
+      </div>
+      <div class="card">
+        <h3>Do I need to know Python?</h3>
+        <p>To run the agent end-to-end, basic terminal comfort helps (one <code>./setup.sh</code>, one <code>sniper run</code>). If you'd rather paste prompts into Claude manually, the Prompt Pack PDF makes that zero-code.</p>
+      </div>
+      <div class="card">
+        <h3>Can I use this for clients?</h3>
+        <p>Yes. MIT licensed. White-label it, charge whatever you want for the deliverables. The agent runs on your machine, not mine. <a href="course/12-monetize.html">Lesson 12</a> walks through three monetization paths.</p>
+      </div>
+      <div class="card">
+        <h3>What's missing?</h3>
+        <p>The agent produces assets. Money comes from <em>publishing</em> them — getting the SEO copy on your CMS, loading the ad copy into Google/Meta, hosting the lead magnet behind an opt-in. That publish layer is the next thing I might add. Or you can — it's MIT.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky bottom CTA bar — appears once the visitor scrolls past the fold. -->
+<div class="cta-bar" id="cta-bar" role="region" aria-label="Quick signup">
+  <div class="cta-bar-inner">
+    <span class="msg">Ready when you are.<span class="muted">One email, all four downloads.</span></span>
+    <form action="/api/subscribe" method="POST" id="cta-bar-form" novalidate>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@yourdomain.com" aria-label="Your email" />
+      <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit">Send it →</button>
+    </form>
+    <button class="close" id="cta-bar-close" type="button" aria-label="Hide">×</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // 1) cookie-aware: if already unlocked, swap form for the buttons.
+    fetch('/api/check', { credentials: 'same-origin' })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.unlocked) {
+          document.getElementById('gate-form').style.display = 'none';
+          document.getElementById('gate-unlocked').style.display = 'flex';
+          var bar = document.getElementById('cta-bar');
+          if (bar) bar.parentNode.removeChild(bar);
+        }
+      })
+      .catch(function() {});
+
+    // 2) surface friendly error if Caddy or the API redirects us back.
+    if (location.search.indexOf('gate=locked') !== -1) {
+      var e = document.getElementById('gate-err');
+      if (e) {
+        e.style.display = 'block';
+        e.textContent = 'Drop your email below and the download will open right after.';
+      }
+    }
+    if (location.search.indexOf('err=invalid_email') !== -1) {
+      var e2 = document.getElementById('gate-err');
+      if (e2) e2.style.display = 'block';
+    }
+
+    // 3) loading state on the hero form
+    var heroForm = document.getElementById('gate-form');
+    if (heroForm) {
+      heroForm.addEventListener('submit', function() {
+        var btn = document.getElementById('gate-submit');
+        if (btn) { btn.setAttribute('disabled', 'disabled'); btn.textContent = 'Sending…'; }
+      });
+    }
+
+    // 4) sticky CTA bar — show on scroll past the fold, hide if user dismisses.
+    var bar = document.getElementById('cta-bar');
+    var closed = false;
+    try { closed = localStorage.getItem('rs_cta_bar_closed') === '1'; } catch (e) {}
+    if (bar && !closed) {
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > window.innerHeight * 0.6) {
+          bar.classList.add('show');
+        } else {
+          bar.classList.remove('show');
+        }
+      }, { passive: true });
+    }
+    var close = document.getElementById('cta-bar-close');
+    if (close && bar) {
+      close.addEventListener('click', function() {
+        bar.classList.remove('show');
+        try { localStorage.setItem('rs_cta_bar_closed', '1'); } catch (e) {}
+      });
+    }
+  })();
+</script>
+
+<footer>
+  <div class="container">
+    <p>Free forever. Built and given away by <a href="https://mikee.ai">mikee.ai</a>.<br/>
+    Method inspired by the broader local-SEO + audience-research community. All code, prompts, and lessons here are original.</p>
+  </div>
+</footer>
+</body>
+</html>

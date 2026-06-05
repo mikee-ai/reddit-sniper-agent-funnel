@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M06 · AI Overview alignment and semantic anchor points — reddit sniper</title>
+<meta name="description" content="Four content blocks engineered to be lifted directly into Google's AI summaries and ChatGPT's answer cards. The "semantic anchor point" pattern is the highest-leverage trick on this list." />
+<meta property="og:title" content="M06 · AI Overview alignment and semantic anchor points — reddit sniper" />
+<meta property="og:description" content="Four content blocks engineered to be lifted directly into Google's AI summaries and ChatGPT's answer cards. The "semantic anchor point" pattern is the highest-leverage trick on this list." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redditsniper.mikee.ai/course/06-ai-overview.html" />
+<meta property="og:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<link rel="canonical" href="https://redditsniper.mikee.ai/course/06-ai-overview.html" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/css/style.v4.css" />
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script></head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">reddit<b>sniper</b></a>
+    <div class="nav-links">
+      <a href="../course/index.html">Course</a>
+      <a href="../index.html#downloads">Downloads</a>
+      <a class="cta" href="../dl/reddit-sniper-ai.zip">Get the Agent</a>
+    </div>
+  </div>
+</nav>
+
+<article class="container article">
+  <div class="crumb"><a href="../course/index.html">← course</a> &nbsp;·&nbsp; module 06</div>
+  <h1>AI Overview alignment and semantic anchor points</h1>
+  <p class="summary">Four content blocks engineered to be lifted directly into Google's AI summaries and ChatGPT's answer cards. The "semantic anchor point" pattern is the highest-leverage trick on this list.</p>
+  <h2 id="the-shift-youre-optimizing-for">The shift you're optimizing for</h2>
+<p>Google's AI Overview and ChatGPT-style search answers don't display your page. They display a <em>summary</em> synthesized from several pages, with citations to a few of them. To win at this layer of search, your page has to be:</p>
+<ol>
+<li><strong>Easy for a model to lift.</strong> Self-contained chunks of 2–3 sentences that answer one question fully.</li>
+<li><strong>Written in the register the model expects.</strong> Specific, declarative, with concrete nouns. Not generic marketing prose.</li>
+<li><strong>Structured so the model can identify which chunk answers which question.</strong> This is where semantic anchor points come in.</li>
+</ol>
+<p>The four blocks below are all designed around these constraints.</p>
+<h2 id="block-1-the-lead-summary-5060-words">Block 1 — the lead summary (50–60 words)</h2>
+<p>The first paragraph on the page is a single, dense block that answers the core question of the keyword.</p>
+<p>For "best dog trainer for anxious dogs in Austin TX," the lead summary answers "what should someone with an anxious dog in Austin actually do?" — in 50–60 words, confidently.</p>
+<p>Why this length specifically: AI summaries tend to lift 1–3 sentences at a time, and a paragraph in that range is small enough to fit but dense enough to be more useful than the alternatives. Shorter and you don't say anything substantive; longer and the model paraphrases instead of lifts.</p>
+<p>The lead summary uses:
+- The exact noun phrases from the keyword (so the model can identify relevance).
+- A few of the audience's recurring phrases from the research (so it sounds like a thread reply, not a brochure).
+- Zero filler. No "at our practice, we believe…"</p>
+<h2 id="block-2-the-extractable-qa">Block 2 — the extractable Q&amp;A</h2>
+<p>Three or four question-answer pairs, formatted clean enough to lift verbatim.</p>
+<pre><code class="language-markdown">**How long does anxious-dog training usually take?**
+For most adult dogs with mild to moderate reactivity, owners see real behavior change in 6 to 12 weeks of weekly sessions, plus daily 10-minute practice between sessions. Severe cases take longer.
+
+**Is in-home training better than group classes for anxious dogs?**
+Yes — group classes expose an already-reactive dog to the exact trigger they can't yet handle. In-home sessions let the dog work in their own environment first, then build outward.
+</code></pre>
+<p>Two structural rules:
+- The question is phrased the way a human would type it into Google. Not "What is the timeline for canine behavior modification?"
+- The answer is 2–4 sentences. Long enough to be useful; short enough to be lifted whole.</p>
+<p>A page with four of these, well-written, can show up cited in AI Overviews for a dozen adjacent queries — not just the one you wrote it for.</p>
+<h2 id="block-3-semantic-anchor-points">Block 3 — semantic anchor points</h2>
+<p>This is the move most people miss.</p>
+<p>A semantic anchor point is a heading that is <em>also</em> a self-contained mini-answer. Instead of writing:</p>
+<blockquote>
+<h2 id="our-training-methodology">Our Training Methodology</h2>
+<p>At Austin Calm Canines, we believe…</p>
+</blockquote>
+<p>You write:</p>
+<blockquote>
+<h2 id="positive-reinforcement-anxious-dogs">Why positive reinforcement works better than dominance training for anxious dogs</h2>
+<p>Anxious dogs are already operating at a high stress level. Adding correction or "alpha" pressure raises that stress further, which is the opposite of what learning requires. Reinforcement-based training lowers arousal so the dog can actually absorb new behaviors.</p>
+</blockquote>
+<p>The heading is a <em>question masquerading as a statement</em>, the body is the 2–3 sentence answer, and the slug (the <code>{#...}</code> part) is the anchor ID you can link to from anywhere else.</p>
+<p>This single pattern gives you:
+- Heading text the model recognizes as semantically relevant to a buyer query.
+- Body text the model can lift cleanly.
+- An anchor URL you can deep-link to from the lead summary, from blog posts, from external sites.</p>
+<p>Four or five of these on the money page is enough. Each one targets one of the user-intent questions from the research. The Reddit threads literally tell you what they should be — every recurring complaint or question is a candidate anchor point.</p>
+<h2 id="block-4-voice-matched-intro-and-cta">Block 4 — voice-matched intro and CTA</h2>
+<p>Take the existing intro paragraph of the page and rewrite it using the actual cadence, word choice, and rhythm from the research.</p>
+<p>Before:</p>
+<blockquote>
+<p>"Our certified trainers offer comprehensive behavior modification services for dogs with anxiety, fear, and reactivity issues throughout the Austin metro area."</p>
+</blockquote>
+<p>After:</p>
+<blockquote>
+<p>"If your dog loses it on walks or panics at the front door, you've probably already tried a couple of trainers and a couple of YouTube videos. Group classes don't work for this. What works is one-on-one, in your home, starting where your dog already feels safe."</p>
+</blockquote>
+<p>Same business, same service. Second version sounds like a thread reply because it's written in the syntax of thread replies. Short sentences. Contractions. Concrete behavior ("loses it on walks") instead of clinical labels ("exhibits reactivity").</p>
+<p>Search models trained on conversational data prefer the second version. So do buyers.</p>
+<h2 id="the-combined-effect">The combined effect</h2>
+<p>A money page that has all four blocks — lead summary, extractable Q&amp;A, four or five semantic anchor points, voice-matched copy — does <em>measurably</em> better than the same page without them. Not because of trickery. Because the page is now <em>actually a good answer</em> to the question the buyer is asking, in a form the model can confidently lift.</p>
+<p>The agent writes <code>04b_ai_aligned_content.md</code> containing all four blocks. The prompt is in <a href="https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip"><code>prompts/module4b_ai_aligned_content.txt</code></a>.</p>
+<h2 id="linking-strategy">Linking strategy</h2>
+<p>Once you have semantic anchor points on the money page, link to them from:</p>
+<ol>
+<li><strong>The page itself.</strong> The lead summary can hyperlink to specific anchors — "<a href="#in-home-vs-group">in-home training</a>" — turning the top of the page into a mini table of contents the model can follow.</li>
+<li><strong>Supporting cluster pages.</strong> Each cluster page should link to one or two of the anchor points on the money page, using the anchor's heading text as the link text.</li>
+<li><strong>External mentions.</strong> When you guest-post, comment on relevant threads, or get a backlink, point to the specific anchor URL, not the page root.</li>
+</ol>
+<p>The cumulative effect is that the model sees the same anchor referenced multiple times with consistent semantic context. That repetition is exactly the signal it uses to decide which page to cite.</p>
+<h2 id="dont-overthink-the-rest-of-the-page">Don't overthink the rest of the page</h2>
+<p>Once the four blocks are in place, the rest of the page — the hero image, the testimonials, the contact form — can stay basic. They're not what's earning you the AI Overview citation. The four blocks are. Spend your effort there.</p>
+  <nav class="lesson-nav">
+    <a class="prev" href="05-seo-suite.html"><span class="label">← previous</span>M05 · Building the SEO content suite</a>
+    <a class="next" href="07-google-ads.html"><span class="label">next →</span>M07 · Google Ads from real complaints</a>
+  </nav>
+</article>
+
+<footer>
+  <div class="container">
+    <p>Free forever. Built and given away by <a href="https://mikee.ai">mikee.ai</a>.<br/>
+    Method inspired by the broader local-SEO + audience-research community. All code, prompts, and lessons here are original.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M10 · The lead magnet PDF — reddit sniper</title>
+<meta name="description" content="A long-form free downloadable that captures email addresses by being genuinely useful. The structure, the title formulas, the rendering pipeline, and why most lead magnets are useless and yours won't be." />
+<meta property="og:title" content="M10 · The lead magnet PDF — reddit sniper" />
+<meta property="og:description" content="A long-form free downloadable that captures email addresses by being genuinely useful. The structure, the title formulas, the rendering pipeline, and why most lead magnets are useless and yours won't be." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redditsniper.mikee.ai/course/10-lead-magnet.html" />
+<meta property="og:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://redditsniper.mikee.ai/og-card.png" />
+<link rel="canonical" href="https://redditsniper.mikee.ai/course/10-lead-magnet.html" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/css/style.v4.css" />
+<script src="/_mikee-nav.js" async></script><script src="/_mikee-tracking.js" async></script></head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">reddit<b>sniper</b></a>
+    <div class="nav-links">
+      <a href="../course/index.html">Course</a>
+      <a href="../index.html#downloads">Downloads</a>
+      <a class="cta" href="../dl/reddit-sniper-ai.zip">Get the Agent</a>
+    </div>
+  </div>
+</nav>
+
+<article class="container article">
+  <div class="crumb"><a href="../course/index.html">← course</a> &nbsp;·&nbsp; module 10</div>
+  <h1>The lead magnet PDF</h1>
+  <p class="summary">A long-form free downloadable that captures email addresses by being genuinely useful. The structure, the title formulas, the rendering pipeline, and why most lead magnets are useless and yours won't be.</p>
+  <h2 id="what-a-lead-magnet-is-supposed-to-do">What a lead magnet is supposed to do</h2>
+<p>Capture an email address from someone who isn't ready to buy yet, by giving them something genuinely useful in exchange.</p>
+<p>That last clause is where 95% of lead magnets fail. Most are:
+- A "Top 10 Tips" PDF that any reader could've written themselves.
+- A "Buyer's Guide" that's a thinly-disguised sales pitch.
+- A "Free Checklist" that's three trivial bullet points and a CTA on every page.</p>
+<p>Those exchange rates are terrible because the value is fake. The recipient knows it within ten seconds, never opens it again, and ignores every follow-up email.</p>
+<p>A <em>real</em> lead magnet trades a real piece of information for an email. The recipient walks away smarter than when they arrived. That's the whole bar.</p>
+<h2 id="the-structure">The structure</h2>
+<p>The agent's lead-magnet prompt produces roughly this layout:</p>
+<pre><code># Cover title (specific, audience-voice)
+
+## What this guide is for
+One paragraph. Who it's for, what they'll get, the surprising thing they'll learn.
+
+## The N things people get wrong
+4–6 deeply specific pain points from the research, each with:
+### Heading in audience voice
+- what users actually said or did
+- what to avoid because of it
+- what to ask instead
+
+## What good looks like
+5–8 traits a buyer should look for in any provider in the category.
+Position the business as aligned without bragging.
+
+## Quick FAQ
+3–4 short Q&amp;As pulled directly from the research.
+
+## Before you book — the checklist
+5–8 things to verify before paying anyone.
+
+## Ready when you are
+A short, low-friction CTA paragraph with the business name and a single
+specific next step.
+</code></pre>
+<p>Roughly 1,000–1,400 words total. Reads in 5–7 minutes. Long enough to feel substantial, short enough that someone actually finishes it.</p>
+<h2 id="title-formulas-that-work">Title formulas that work</h2>
+<p>The cover title is the single highest-leverage line in the whole document. It determines whether someone opts in and whether someone opens.</p>
+<p>Patterns that consistently work:</p>
+<ul>
+<li><strong>"What Nobody Tells You Before Booking a [Service] in [City]"</strong> — frames the document as insider knowledge.</li>
+<li><strong>"N Mistakes Buyers Make With [Service] in [City] (And How To Skip Them)"</strong> — number-driven, specific, avoidance-framed.</li>
+<li><strong>"The Honest Buyer's Guide to [Service] in [City]"</strong> — positions as objective even though it's published by a business.</li>
+<li><strong>"Before You Pay Anyone for [Service]: A [City] Buyer's Checklist"</strong> — utility-framed, action-oriented.</li>
+</ul>
+<p>The bad pattern, very common, that you should never use: "[Business Name]'s Complete Guide to [Topic]." Nobody opts in for a brochure with your name on it.</p>
+<h2 id="why-these-convert-in-the-local-service-category-specifically">Why these convert in the local-service category specifically</h2>
+<p>A buyer in a local service category is usually:
+- About to spend $500–$5,000.
+- Has heard horror stories from friends.
+- Doesn't fully understand the category.
+- Specifically afraid of being upsold or scammed.</p>
+<p>A document that <em>helps them not get scammed</em> — even by you — solves the exact emotional problem they have in the moment. They opt in. They read. They trust you. They book.</p>
+<p>This is also why this category of lead magnet outperforms the "10 tips for X" genre by an order of magnitude. The buyer doesn't want tips; they want decision support.</p>
+<h2 id="the-pdf-rendering-pipeline">The PDF rendering pipeline</h2>
+<p>The agent renders the lead magnet to PDF using a simple reportlab-based Markdown-to-PDF pass. See <a href="https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip"><code>outputs.py</code></a> in the zip.</p>
+<p>The PDF the agent generates is functional, not designed. Letter size, 0.75" margins, headings + bullets + body, navy accent color, no images. Fine for a landing-page download.</p>
+<p>If you want a designed PDF (your brand colors, photos, a real cover), take the markdown output, paste it into Google Docs or Canva, and design the cover and section breaks manually. That second pass is maybe an hour of work and noticeably bumps perceived value.</p>
+<h2 id="the-opt-in-page">The opt-in page</h2>
+<p>A PDF in a folder doesn't capture emails. You need a landing page with a form.</p>
+<p>Minimum viable opt-in page:
+- A clear hero with the PDF title and a description of what's inside.
+- A single form field (email — that's all).
+- A button labeled with the <em>thing they get</em>, not the action. "Send me the guide" beats "Subscribe."
+- A small line below: "I'll email you the PDF immediately. You can unsubscribe at any time."
+- An image of the cover. A "stack of pages" mockup is fine.</p>
+<p>Run Facebook ads from lesson 8 to this page for warm-funnel traffic. Run organic Reddit / TikTok / YT Shorts traffic to this page. Link to it from the AI-Overview-friendly content in lesson 6. It's the same lead-magnet PDF; many entry points.</p>
+<h2 id="follow-up-sequence">Follow-up sequence</h2>
+<p>The PDF arrives via email immediately. Then:</p>
+<ul>
+<li><strong>Day 1:</strong> PDF + a single follow-up sentence ("Read it tonight, would love to hear if anything surprised you.")</li>
+<li><strong>Day 3:</strong> A short email with a piece of the research that <em>didn't</em> make it into the PDF — a surprising stat, a one-paragraph case study, a recurring quote from the threads. Demonstrates more depth than the lead magnet alone.</li>
+<li><strong>Day 5:</strong> A soft CTA. "If you're getting close to deciding, here's the one thing I'd recommend." Links to the money page.</li>
+<li><strong>Day 7 onward:</strong> Weekly nurture content, one email per week, each one drawn from the research but not pitchy.</li>
+</ul>
+<p>This sequence converts 5–15% of lead-magnet opt-ins into booked leads over 30 days, in most local-service categories. Substantially higher if the original lead magnet was good. The research from the rest of this workflow gives you 10+ weeks of email content for free.</p>
+<h2 id="the-relationship-to-all-the-other-assets">The relationship to all the other assets</h2>
+<p>Notice how this is the same research powering:
+- the money page (lesson 5),
+- the AI-aligned content (lesson 6),
+- the Google Ads copy (lesson 7),
+- the Facebook ad hooks (lesson 8),
+- the Shorts scripts (lesson 9),
+- this lead magnet (lesson 10),
+- and the follow-up email sequence (above).</p>
+<p>Seven asset types, one research pull. That's the compound. One day of work in the right keyword yields a quarter of content production.</p>
+<p>The prompt is in <a href="https://redditsniper.mikee.ai/dl/reddit-sniper-ai.zip"><code>prompts/module8_lead_magnet.txt</code></a>. The rendered PDF lands at <code>08_lead_magnet.pdf</code> in your output folder.</p>
+  <nav class="lesson-nav">
+    <a class="prev" href="09-yt-shorts.html"><span class="label">← previous</span>M09 · YouTube Shorts scripts that hit</a>
+    <a class="next" href="11-run-the-agent.html"><span class="label">next →</span>M11 · Running the free agent end-to-end</a>
+  </nav>
+</article>
+
+<footer>
+  <div class="container">
+    <p>Free forever. Built and given away by <a href="https://mikee.ai">mikee.ai</a>.<br/>
+    Method inspired by the broader local-SEO + audience-research community. All code, prompts, and lessons here are original.</p>
+  </div>
+</footer>
+</body>
+</html>
